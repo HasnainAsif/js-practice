@@ -237,13 +237,13 @@
 // NOTE: when we will compare values with greater than or less than operators, always use absolute values
 
 // const sumZero = (arr) => {
-//   let left = 0,
-//     right = arr.length - 1; // last index
+//   let left = 0, right = arr.length - 1; // last index
 
 //   //   while (1) {
 //   //     if (left === right) return;
 //   while (left < right) {
-//     if (arr[left] + arr[right] === 0) {
+//     if (Math.abs(arr[left]) === Math.abs(arr[right])) {
+//       // arr[left] + arr[right] === 0
 //       return [arr[left], arr[right]];
 //     }
 //     if (Math.abs(arr[right]) > Math.abs(arr[left])) {

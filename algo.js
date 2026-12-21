@@ -167,8 +167,8 @@
 // console.log(findFibonacciSeries(7));
 
 //-- Find Fibinacci series using recursive function
-// const fibSeries = [0, 1];
-// function findFibonacciSeries(fibonacciSeries, n) {
+// const fibonacciSeries = [0, 1];
+// function findFibonacciSeries(n) {
 //   if (n <= 2) {
 //     return fibonacciSeries;
 //   }
@@ -180,10 +180,10 @@
 //   //   fibonacciSeries.push(lastValue + secondLastValue)
 //   fibonacciSeries[newIndex] = lastValue + secondLastValue;
 
-//   return findFibonacciSeries(fibonacciSeries, n - 1);
+//   return findFibonacciSeries(n - 1);
 // }
 
-// console.log(findFibonacciSeries(fibSeries, 8));
+// console.log(findFibonacciSeries(8));
 
 ////////////////////////////////////// EXAMPLE #4
 // Check whether a number is a Prime Number or not
@@ -241,7 +241,7 @@
 //   let maxElement = arr[0];
 
 //   for (let i = 1; i < arr.length; i++) {
-//     if (arr[i] > maxElement) {
+//     if (maxElement < arr[i]) {
 //       maxElement = arr[i];
 //     }
 //   }
@@ -311,30 +311,20 @@
 
 // console.log(findDistinctElements([1, 3, 3, 5, 5, 3, 2]));
 
-////////////////////////////////////// EXAMPLE #6
-// Longest String in Array
+// //-- other way
+// function findDistinctElements(array) {
+// const uniqueArr = [];
 
-// let input = ["asd","ewqqw","asddss","ympvw"], then output will be ["asddss","ewqqw","ympvw","asd"]
-
-// loop through input from index 1
-// mark first string as longestString and compare it with all incoming string's length, if any incoming string's length is
-// greater, then mark new string as longestString and so on...
-
-// function findLongestStr(arr) {
-//   let longestString = arr[0];
-
-//   for (let i = 1; i < arr.length; i++) {
-//     if (arr[i].length > longestString.length) {
-//       longestString = arr[i];
-//     }
-//   }
-
-//   return longestString;
+// for (let i = 0; i < array.length; i++) {
+//     const element = array[i];
+//     if (uniqueArr.indexOf(element) === -1) uniqueArr.push(element);
+// }
+// return uniqueArr;
 // }
 
-// console.log(findLongestStr(['asd', 'ewqqw', 'asddss', 'ympvw']));
+// console.log(findDistinctElements([1, 3, 3, 5, 5, 3, 2]));
 
-////////////////////////////////////// EXAMPLE #7 (remove duplicated values)
+////////////////////////////////////// EXAMPLE #6 (remove duplicated values)
 // const arr = [1, 1, 3, 5, 6, 5, 2, 3, 1];
 
 // const obj = {}
@@ -357,15 +347,27 @@
 // const uniqueValues = Object.values(obj)
 // console.log(uniqueValues)
 
-//// OTHER WAY:
-// const arr = ['a', 'b', 'd', 'a', 'p', 'd'];
+  
 
-// const uniqueValues = []
-// for (const value of arr) {
-//     if(uniqueValues.indexOf(value) !== -1) continue
-    
-//     uniqueValues.push(value)
+////////////////////////////////////// EXAMPLE #7
+// Longest String in Array
+
+// let input = ["asd","ewqqw","asddss","ympvw"], then output will be "asddss"
+
+// loop through input from index 1
+// mark first string as longestString and compare it with all incoming string's length, if any incoming string's length is
+// greater, then mark new string as longestString and so on...
+
+// function findLongestStr(arr) {
+//   let longestString = arr[0];
+
+//   for (let i = 1; i < arr.length; i++) {
+//     if (longestString.length < arr[i].length) {
+//       longestString = arr[i];
+//     }
+//   }
+
+//   return longestString;
 // }
 
-
-// console.log(uniqueValues)
+// console.log(findLongestStr(['asd', 'ewqqw', 'asddss', 'ympvw']));
