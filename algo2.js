@@ -102,6 +102,36 @@
 // console.log(same([1, 2, 3], [4, 1, 9]));
 // console.log(same([1, 2, 3, 2], [4, 1, 9, 1]));
 
+//--> other way
+// const same = (arr1 = [], arr2 = []) => {
+//     if (arr1.length !== arr2.length) {
+//       return false;
+//     }
+
+//     const obj1 = arr1.reduce((acc, cur) => {
+//       acc[cur ** 2] = (acc[cur] || null) + 1;
+
+//       return acc;
+//     }, {});
+//     const obj2 = arr2.reduce((acc, cur) => {
+//       acc[cur] = (acc[cur] || null) + 1;
+
+//       return acc;
+//     }, {});
+
+//     const obj1Keys = Object.keys(obj1);
+//     for (let i = 0; i < obj1Keys.length; i++) {
+//       const key = obj1Keys[i];
+
+//       if (obj2[key] !== obj1[key]) {
+//         return false;
+//       }
+//     }
+//     return true;
+//   };
+// console.log(same([1, 2, 3], [4, 1, 9]));
+// console.log(same([1, 2, 3, 2], [4, 1, 9, 1]));
+
 ////////////////////////////////////// EXAMPLE #2
 // Write a function to check if second string is anagram of first one
 
@@ -168,9 +198,38 @@
 
 //   return true;
 // };
-
 // console.log(validAnagram('anagram', 'nagaram')); // true
 // console.log(validAnagram('rat', 'car')); // false
+
+//-- Other way
+// const validAnagram = (str1, str2) => {
+//     if (str1.length !== str2.length) return console.log(false);
+
+//     const obj1 = [...str1].reduce((acc, cur) => {
+//       acc[cur] = (acc[cur] || null) + 1;
+
+//       return acc;
+//     }, {});
+
+//     const obj2 = [...str2].reduce((acc, cur) => {
+//       acc[cur] = (acc[cur] || null) + 1;
+
+//       return acc;
+//     }, {});
+
+//     for (const key in obj1) {
+//       if (Object.hasOwnProperty.call(obj1, key)) {
+//         // const element = obj1[key];
+
+//         if (obj2[key] !== obj1[key]) return console.log(false);
+//       }
+//     }
+
+//     return console.log(true);
+//   };
+// console.log(validAnagram('anagram', 'nagaram')); // true
+// console.log(validAnagram('rat', 'car')); // false
+// ----------------------- TODO: DONE
 
 ////////////////////////////////////// EXAMPLE #3 (Multiple Pointers Pattern)
 // Write a function called sumZero which accepts a sorted array of integers. The function should find the first pair

@@ -30,6 +30,14 @@
 // console.log(countNumbers);
 
 //--> other way
+// const numbersCount = numbers.reduce((acc, current) => {
+//   acc[current] = (acc[current] || null) + 1;
+
+//   return acc;
+// }, {});
+// console.log(numbersCount);
+
+//--> other way
 // const countNumbers2 = {};
 // numbers.forEach((number) => {
 //   if (countNumbers2[number]) {
@@ -38,7 +46,6 @@
 //     countNumbers2[number] = 1;
 //   }
 // });
-
 // console.log(countNumbers2);
 
 //-- Write a function which takes in a string and returns counts of each character in the string.
@@ -54,27 +61,30 @@
 //       output[char] = 1;
 //     }
 //   }
-
-// //   for (let char of str) {
-// //     char = char.toLowerCase();
-// //     output[char] = ++output[char] || 1;
-// //   }
-
-// //   for (let i = 0; i < str.length; i++) {
-// //     const char = str[i].toLowerCase();
-// //     if (output[char]) {
-// //       output[char] = output[char] + 1;
-// //     } else {
-// //       output[char] = 1;
-// //     }
-// //   }
-
 //   console.log(output);
 // }
+
+//--> other way
+// function charCount(str) {
+//   let output = {};
+//   for (let char of str) {
+//     char = char.toLowerCase();
+//     output[char] = ++output[char] || 1;
+//   }
+// }
+
+//--> other way
+// function charCount(str) {
+//   return [...str].reduce((acc, current) => {
+//     acc[current] = (acc[current] || null) + 1;
+//     return acc;
+//   }, {});
+// }
+
 // charCount('aaabbda');
 // charCount('my phone no is 123321');
 // charCount('Hello Hi');
-//// STEPS:
+////// STEPS:
 // check what input can be -- in our case it is 'aaabbda'
 // check what output can be -- in our case it is {a:4,b:2,d:1}
 
@@ -92,6 +102,14 @@
 // let input = 6, then output will be 6 * 5 * 4 * 3 * 2 * 1
 
 // function findFactorial(value) {
+//   if (value < 0) {
+//     return null;
+//   }
+
+//   if ([0, 1].includes(value)) {
+//     return 1;
+//   }
+
 //   let factorial = 1;
 //   for (let i = value; i >= 1; i--) {
 //     // factorial = factorial * 5
@@ -104,26 +122,32 @@
 
 //-- Find Factorial of a number using recursive function
 // let factorial = 1;
-// function findFactorial(value) {
-//   factorial *= value;
-//   let newValue = value - 1;
-//   if (newValue === 0) {
+// const findFactorial = (number) => {
+//   if (number < 0) {
+//     return null;
+//   }
+
+//   if ([0, 1].includes(number)) {
 //     return factorial;
 //   }
-//   return findFactorial(newValue);
-// }
 
+//   factorial = factorial * number;
+//   return findFactorial(number - 1);
+// };
 // console.log(findFactorial(5));
 
 //-- other way
-// function findFactorial(value) {
-//   if (value === 0) {
+// const findFactorial = (number) => {
+//   if (number < 0) {
+//     return null;
+//   }
+//   if (number === 1 || number === 0) {
 //     return 1;
 //   }
-//   return value * findFactorial(value - 1);
-// }
 
-// console.log(findFactorial(6));
+//   return number * findFactorial(number - 1);
+// };
+// console.log(findFactorial(-1));
 
 //-- Find Factorial of a number using recursive function and IIFE
 // const findFact = (() => {
@@ -163,7 +187,26 @@
 //   //   return FibonacciSeries;
 //   return FibonacciSeries.join(', ');
 // }
+// console.log(findFibonacciSeries(7));
 
+// --> Other Way
+// function findFibonacciSeries(n) {
+//   if (n <= 1) {
+//     return 'n must be greater than 1';
+//   }
+
+//   const FibonacciSeries = [0, 1];
+//   for (let i = 3; i <= n; i++) {
+//     const lastIdx = FibonacciSeries.length - 1;
+//     const lastElement = FibonacciSeries[lastIdx];
+//     const secondLastElement = FibonacciSeries[lastIdx - 1];
+
+//     const newElement = lastElement + secondLastElement;
+//     FibonacciSeries.push(newElement);
+//   }
+
+//   return FibonacciSeries.join(', ');
+// }
 // console.log(findFibonacciSeries(7));
 
 //-- Find Fibinacci series using recursive function
@@ -234,7 +277,7 @@
 // let input = [1,5,3,2], then output will be 5
 
 // 1st method -- sort array in descending order and get first indexed element of array
-// 2nd method -- mark 1st element as maxElement and compare it with all incoming elements, if anyone(element) is greater than
+// 2nd method -- mark 1st element as maxElement and compare it with all incoming elements, if any element is greater than
 // maxElement then make greater one(element) as maxElement and compare new maxElement with all incoming elements and so on...
 
 // function findMax(arr) {
@@ -266,7 +309,6 @@
 //   }
 //   return reverseStr;
 // }
-
 // console.log(findReverseString('abcd'));
 
 //-- other way
@@ -274,10 +316,9 @@
 //   let reverseStr = str.split('').reverse().join('');
 //   return reverseStr;
 // }
-
 // console.log(findReverseString('abcd'));
 
-////////////////////////////////////// EXAMPLE #5
+////////////////////////////////////// EXAMPLE #7
 // Remove duplicate item from an array
 
 // let input = [1,3,3,5,5,3,2], then output will be [1,3,5,2]
@@ -311,10 +352,10 @@
 
 // console.log(findDistinctElements([1, 3, 3, 5, 5, 3, 2]));
 
-////////////////////////////////////// EXAMPLE #6
+////////////////////////////////////// EXAMPLE #8
 // Longest String in Array
 
-// let input = ["asd","ewqqw","asddss","ympvw"], then output will be ["asddss","ewqqw","ympvw","asd"]
+// let input = ["asd","ewqqw","asddss","ympvw"], then output will be "asddss"
 
 // loop through input from index 1
 // mark first string as longestString and compare it with all incoming string's length, if any incoming string's length is
@@ -334,7 +375,7 @@
 
 // console.log(findLongestStr(['asd', 'ewqqw', 'asddss', 'ympvw']));
 
-////////////////////////////////////// EXAMPLE #7 (remove duplicated values)
+////////////////////////////////////// EXAMPLE #9 (remove duplicated values)
 // const arr = [1, 1, 3, 5, 6, 5, 2, 3, 1];
 
 // const obj = {}
@@ -357,15 +398,14 @@
 // const uniqueValues = Object.values(obj)
 // console.log(uniqueValues)
 
-//// OTHER WAY:
+//--> other way
 // const arr = ['a', 'b', 'd', 'a', 'p', 'd'];
 
 // const uniqueValues = []
 // for (const value of arr) {
 //     if(uniqueValues.indexOf(value) !== -1) continue
-    
+
 //     uniqueValues.push(value)
 // }
-
 
 // console.log(uniqueValues)
