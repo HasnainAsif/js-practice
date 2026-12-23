@@ -19,10 +19,10 @@ const add = function () {
 // console.log(add()())
 
 // // CLOSURE WAY
-const addCounter = add();
-console.log(addCounter());
-console.log(addCounter());
-console.log(addCounter());
+// const addCounter = add();
+// console.log(addCounter());
+// console.log(addCounter());
+// console.log(addCounter());
 
 //////////// CLOSURE WITH IIFE
 // // Function to increment counter
@@ -54,7 +54,7 @@ console.log(addCounter());
 // let counter = 0;
 // function increment() {
 //   counter++;
-//   let  message = 'Counter is: ' + counter;
+//   let message = 'Counter is: ' + counter;
 //   return function () {
 //     console.log({ message });
 //     console.log({ counter });

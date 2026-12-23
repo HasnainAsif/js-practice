@@ -210,8 +210,8 @@
 // console.log(findFibonacciSeries(7));
 
 //-- Find Fibinacci series using recursive function
-// const fibSeries = [0, 1];
-// function findFibonacciSeries(fibonacciSeries, n) {
+// const fibonacciSeries = [0, 1];
+// function findFibonacciSeries(n) {
 //   if (n <= 2) {
 //     return fibonacciSeries;
 //   }
@@ -223,10 +223,10 @@
 //   //   fibonacciSeries.push(lastValue + secondLastValue)
 //   fibonacciSeries[newIndex] = lastValue + secondLastValue;
 
-//   return findFibonacciSeries(fibonacciSeries, n - 1);
+//   return findFibonacciSeries(n - 1);
 // }
 
-// console.log(findFibonacciSeries(fibSeries, 8));
+// console.log(findFibonacciSeries(8));
 
 ////////////////////////////////////// EXAMPLE #4
 // Check whether a number is a Prime Number or not
@@ -284,7 +284,7 @@
 //   let maxElement = arr[0];
 
 //   for (let i = 1; i < arr.length; i++) {
-//     if (arr[i] > maxElement) {
+//     if (maxElement < arr[i]) {
 //       maxElement = arr[i];
 //     }
 //   }
@@ -348,6 +348,19 @@
 //   }
 
 //   return distinctElements;
+// }
+
+// console.log(findDistinctElements([1, 3, 3, 5, 5, 3, 2]));
+
+// //-- other way
+// function findDistinctElements(array) {
+// const uniqueArr = [];
+
+// for (let i = 0; i < array.length; i++) {
+//     const element = array[i];
+//     if (uniqueArr.indexOf(element) === -1) uniqueArr.push(element);
+// }
+// return uniqueArr;
 // }
 
 // console.log(findDistinctElements([1, 3, 3, 5, 5, 3, 2]));
